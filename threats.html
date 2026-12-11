@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL // Threat Detection</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(124,77,255,0.13),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 75%,
+                    rgba(0,217,255,0.08),
+                    transparent 30%
+                ),
+                #07080d;
+
+            color: #e8e9f0;
+
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 25px 18px;
+
+            background: rgba(10,11,18,0.9);
+
+            border-right:
+                1px solid rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(20px);
+
+            z-index: 10;
+        }
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+        .brand-icon {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c4dff,
+                    #00d9ff
+                );
+
+            box-shadow:
+                0 0 25px rgba(124,77,255,0.35);
+        }
+
+        .brand h2 {
+
+            font-size: 18px;
+
+            letter-spacing: 2px;
+        }
+
+        .brand span {
+
+            display: block;
+
+            font-size: 9px;
+
+            color: #777b91;
+
+            letter-spacing: 2px;
+
+            margin-top: 3px;
+        }
+
+        .nav-title {
+
+            color: #55596d;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin: 20px 10px 10px;
+        }
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            margin: 5px 0;
+
+            border-radius: 10px;
+
+            color: #9b9faf;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+        .nav-link:hover {
+
+            background:
+                rgba(124,77,255,0.12);
+
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(124,77,255,0.22),
+                    rgba(124,77,255,0.04)
+                );
+
+            color: white;
+
+            border-left:
+                2px solid #8d6cff;
+        }
+
+        .nav-icon {
+
+            width: 20px;
+
+            text-align: center;
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .main {
+
+            margin-left: 245px;
+
+            padding: 30px 35px;
+
+            max-width: 1700px;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+
+            font-size: 27px;
+
+            letter-spacing: 1px;
+        }
+
+        .header p {
+
+            color: #6f7385;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+        }
+
+        .engine {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            color: #6fffc8;
+
+            background:
+                rgba(0,255,170,0.05);
+
+            border:
+                1px solid rgba(0,255,170,0.15);
+
+            font-size: 10px;
+        }
+
+        .dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #00ffa6;
+
+            box-shadow:
+                0 0 12px #00ffa6;
+
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                opacity: .35;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: .35;
+            }
+        }
+
+        /* =========================
+           THREAT OVERVIEW
+        ========================== */
+
+        .overview {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .overview-card {
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.015)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            transition: .25s;
+        }
+
+        .overview-card:hover {
+
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(124,77,255,.25);
+        }
+
+        .label {
+
+            color: #707487;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .number {
+
+            font-size: 28px;
+
+            font-weight: 600;
+
+            margin-top: 8px;
+        }
+
+        .purple {
+            color: #9d7cff;
+        }
+
+        .red {
+            color: #ff6573;
+        }
+
+        .yellow {
+            color: #ffc857;
+        }
+
+        .cyan {
+            color: #00d9ff;
+        }
+
+        /* =========================
+           MAIN THREAT PANEL
+        ========================== */
+
+        .panel {
+
+            padding: 21px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.015)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            backdrop-filter: blur(18px);
+        }
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+        .panel-header h2 {
+
+            font-size: 15px;
+        }
+
+        .panel-header span {
+
+            color: #626678;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+        }
+
+        /* =========================
+           THREAT CARD
+        ========================== */
+
+        .threat {
+
+            position: relative;
+
+            padding: 20px;
+
+            margin-bottom: 12px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid rgba(255,255,255,.055);
+
+            overflow: hidden;
+
+            transition: .3s;
+        }
+
+        .threat:hover {
+
+            transform: translateY(-2px);
+
+            border-color:
+                rgba(124,77,255,.25);
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,.22);
+        }
+
+        .threat::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 3px;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    #ff5265,
+                    #7c4dff
+                );
+        }
+
+        .threat-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 15px;
+        }
+
+        .threat-title {
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            margin-bottom: 6px;
+        }
+
+        .threat-description {
+
+            color: #74788a;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            max-width: 800px;
+        }
+
+        /* =========================
+           SEVERITY
+        ========================== */
+
+        .severity {
+
+            padding: 6px 10px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+        }
+
+        .severity-high {
+
+            color: #ff6573;
+
+            background:
+                rgba(255,80,100,.09);
+
+            border:
+                1px solid rgba(255,80,100,.18);
+        }
+
+        .severity-medium {
+
+            color: #ffc857;
+
+            background:
+                rgba(255,200,80,.08);
+
+            border:
+                1px solid rgba(255,200,80,.16);
+        }
+
+        /* =========================
+           METADATA
+        ========================== */
+
+        .metadata {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 10px;
+
+            margin-top: 17px;
+        }
+
+        .meta {
+
+            padding: 11px;
+
+            border-radius: 9px;
+
+            background:
+                rgba(0,0,0,.15);
+
+            border:
+                1px solid rgba(255,255,255,.04);
+        }
+
+        .meta-label {
+
+            color: #555a6c;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: .8px;
+
+            margin-bottom: 5px;
+        }
+
+        .meta-value {
+
+            color: #bfc1cc;
+
+            font-size: 11px;
+
+            word-break: break-word;
+        }
+
+        /* =========================
+           MITRE
+        ========================== */
+
+        .mitre-section {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .mitre-label {
+
+            color: #555a6c;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+        }
+
+        .mitre-id {
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            background:
+                rgba(124,77,255,.1);
+
+            border:
+                1px solid rgba(124,77,255,.2);
+
+            color: #a98dff;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+        .mitre-technique {
+
+            color: #777b8d;
+
+            font-size: 10px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================== */
+
+        .investigate {
+
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 8px 13px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            color: #dcd9ff;
+
+            background:
+                rgba(124,77,255,.09);
+
+            border:
+                1px solid rgba(124,77,255,.17);
+
+            font-size: 10px;
+
+            transition: .25s;
+        }
+
+        .investigate:hover {
+
+            color: white;
+
+            background:
+                rgba(124,77,255,.22);
+
+            box-shadow:
+                0 0 20px rgba(124,77,255,.15);
+        }
+
+        /* =========================
+           EMPTY
+        ========================== */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 70px;
+
+            color: #666a7c;
+
+            font-size: 13px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:1000px) {
+
+            .overview {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .metadata {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:700px) {
+
+            .sidebar {
+
+                width: 65px;
+
+                padding: 20px 10px;
+            }
+
+            .brand h2,
+            .brand span,
+            .nav-link span,
+            .nav-title {
+
+                display: none;
+            }
+
+            .brand {
+
+                justify-content: center;
+            }
+
+            .nav-link {
+
+                justify-content: center;
+            }
+
+            .main {
+
+                margin-left: 65px;
+
+                padding: 20px;
+            }
+
+            .overview {
+
+                grid-template-columns: 1fr;
+            }
+
+            .metadata {
+
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛡
+        </div>
+
+        <div>
+
+            <h2>SENTINEL</h2>
+
+            <span>SECURITY OPERATIONS</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        COMMAND CENTER
+    </div>
+
+
+    <a href="/" class="nav-link">
+
+        <div class="nav-icon">⌂</div>
+
+        <span>Dashboard</span>
+
+    </a>
+
+
+    <a href="/events" class="nav-link">
+
+        <div class="nav-icon">◉</div>
+
+        <span>Security Events</span>
+
+    </a>
+
+
+    <a href="/incidents" class="nav-link">
+
+        <div class="nav-icon">⚠</div>
+
+        <span>Incidents</span>
+
+    </a>
+
+
+    <a href="/threats"
+       class="nav-link active">
+
+        <div class="nav-icon">⌁</div>
+
+        <span>Threat Detection</span>
+
+    </a>
+
+
+    <div class="nav-title">
+        ANALYSIS
+    </div>
+
+
+    <a href="/logs" class="nav-link">
+
+        <div class="nav-icon">▤</div>
+
+        <span>Log Analysis</span>
+
+    </a>
+
+
+    <a href="/reports" class="nav-link">
+
+        <div class="nav-icon">▥</div>
+
+        <span>Reports</span>
+
+    </a>
+
+
+    <a href="/configuration" class="nav-link">
+
+        <div class="nav-icon">⚙</div>
+
+        <span>Configuration</span>
+
+    </a>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================== -->
+
+<main class="main">
+
+
+    <div class="header">
+
+        <div>
+
+            <h1>Threat Detection</h1>
+
+            <p>
+                Behavioral analysis and MITRE ATT&CK technique mapping
+            </p>
+
+        </div>
+
+
+        <div class="engine">
+
+            <div class="dot"></div>
+
+            DETECTION ENGINE ONLINE
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         OVERVIEW
+    ========================== -->
+
+    <section class="overview">
+
+
+        <div class="overview-card">
+
+            <div class="label">
+                Detected Threats
+            </div>
+
+            <div class="number purple">
+                {{ incidents|length }}
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <div class="label">
+                High Risk
+            </div>
+
+            <div class="number red">
+
+                {{ incidents
+                   |selectattr("severity","equalto","HIGH")
+                   |list
+                   |length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <div class="label">
+                Medium Risk
+            </div>
+
+            <div class="number yellow">
+
+                {{ incidents
+                   |selectattr("severity","equalto","MEDIUM")
+                   |list
+                   |length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-card">
+
+            <div class="label">
+                Detection Framework
+            </div>
+
+            <div class="number cyan"
+                 style="font-size:20px;">
+
+                MITRE ATT&CK
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         THREATS
+    ========================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <h2>Detected Attack Patterns</h2>
+
+            <span>
+                AUTOMATED ANALYSIS
+            </span>
+
+        </div>
+
+
+        {% if incidents %}
+
+
+            {% for incident in incidents %}
+
+
+            <div class="threat">
+
+
+                <div class="threat-top">
+
+
+                    <div>
+
+                        <div class="threat-title">
+
+                            {{ incident.type }}
+
+                        </div>
+
+
+                        <div class="threat-description">
+
+                            {{ incident.description }}
+
+                        </div>
+
+                    </div>
+
+
+                    {% if incident.severity == "HIGH" %}
+
+                    <div class="severity severity-high">
+                        HIGH
+                    </div>
+
+                    {% else %}
+
+                    <div class="severity severity-medium">
+                        MEDIUM
+                    </div>
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <!-- METADATA -->
+
+                <div class="metadata">
+
+
+                    <div class="meta">
+
+                        <div class="meta-label">
+                            Source IP
+                        </div>
+
+                        <div class="meta-value">
+                            {{ incident.ip }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="meta">
+
+                        <div class="meta-label">
+                            Attempts
+                        </div>
+
+                        <div class="meta-value">
+                            {{ incident.count }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="meta">
+
+                        <div class="meta-label">
+                            Target
+                        </div>
+
+                        <div class="meta-value">
+                            {{ incident.username }}
+                        </div>
+
+                    </div>
+
+
+                    <div class="meta">
+
+                        <div class="meta-label">
+                            Detection Time
+                        </div>
+
+                        <div class="meta-value">
+                            {{ incident.timestamp }}
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- MITRE -->
+
+                <div class="mitre-section">
+
+                    <span class="mitre-label">
+                        MITRE ATT&CK
+                    </span>
+
+                    <span class="mitre-id">
+
+                        {{ incident.mitre_id }}
+
+                    </span>
+
+                    <span class="mitre-technique">
+
+                        {{ incident.mitre_technique }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- INVESTIGATE -->
+
+                <a
+                    href="/incident/{{ loop.index0 }}"
+                    class="investigate"
+                >
+                    OPEN INVESTIGATION →
+                </a>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty">
+
+                🛡️
+
+                <br><br>
+
+                No threats detected.
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL // Incident Investigation</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(124,77,255,0.13),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 75%,
+                    rgba(0,217,255,0.07),
+                    transparent 30%
+                ),
+                #07080d;
+
+            color: #e8e9f0;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 25px 18px;
+
+            background: rgba(10,11,18,0.92);
+
+            border-right:
+                1px solid rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(20px);
+
+            z-index: 20;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .brand-icon {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c4dff,
+                    #00d9ff
+                );
+
+            box-shadow:
+                0 0 25px rgba(124,77,255,0.35);
+
+            font-size: 19px;
+        }
+
+
+        .brand h2 {
+
+            font-size: 18px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            font-size: 9px;
+
+            color: #777b91;
+
+            letter-spacing: 2px;
+
+            margin-top: 3px;
+        }
+
+
+        .nav-title {
+
+            color: #55596d;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin: 20px 10px 10px;
+        }
+
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            margin: 5px 0;
+
+            border-radius: 10px;
+
+            color: #9b9faf;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: .25s;
+        }
+
+
+        .nav-link:hover {
+
+            background:
+                rgba(124,77,255,.12);
+
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+
+        .nav-link.active {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(124,77,255,.22),
+                    rgba(124,77,255,.04)
+                );
+
+            color: white;
+
+            border-left:
+                2px solid #8d6cff;
+        }
+
+
+        .nav-icon {
+
+            width: 20px;
+
+            text-align: center;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================== */
+
+        .main {
+
+            margin-left: 245px;
+
+            padding: 30px 35px;
+
+            max-width: 1700px;
+        }
+
+
+        /* =========================================
+           TOP BAR
+        ========================================== */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .breadcrumb {
+
+            color: #64687a;
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .breadcrumb span {
+
+            color: #9d7cff;
+        }
+
+
+        .topbar h1 {
+
+            font-size: 27px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .topbar p {
+
+            color: #6f7385;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+        }
+
+
+        .investigation-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 14px;
+
+            border-radius: 30px;
+
+            color: #ffc857;
+
+            background:
+                rgba(255,200,80,.05);
+
+            border:
+                1px solid rgba(255,200,80,.16);
+
+            font-size: 10px;
+
+            letter-spacing: .5px;
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #ffc857;
+
+            box-shadow:
+                0 0 10px #ffc857;
+        }
+
+
+        /* =========================================
+           INCIDENT HERO
+        ========================================== */
+
+        .hero {
+
+            position: relative;
+
+            padding: 23px;
+
+            border-radius: 18px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,80,100,.07),
+                    rgba(124,77,255,.05),
+                    rgba(255,255,255,.018)
+                );
+
+            border:
+                1px solid rgba(255,80,100,.14);
+
+            overflow: hidden;
+
+            margin-bottom: 18px;
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 4px;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    #ff5265,
+                    #7c4dff
+                );
+        }
+
+
+        .hero-content {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 20px;
+        }
+
+
+        .hero-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+        }
+
+
+        .alert-icon {
+
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                rgba(255,80,100,.09);
+
+            color: #ff6573;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 0 25px rgba(255,80,100,.08);
+        }
+
+
+        .hero h2 {
+
+            font-size: 19px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .hero-subtitle {
+
+            color: #74788a;
+
+            font-size: 11px;
+        }
+
+
+        .severity {
+
+            padding: 7px 12px;
+
+            border-radius: 7px;
+
+            color: #ff6573;
+
+            background:
+                rgba(255,80,100,.09);
+
+            border:
+                1px solid rgba(255,80,100,.2);
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================
+           METRICS
+        ========================================== */
+
+        .metrics {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 12px;
+
+            margin-top: 20px;
+        }
+
+
+        .metric {
+
+            padding: 13px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(0,0,0,.16);
+
+            border:
+                1px solid rgba(255,255,255,.04);
+        }
+
+
+        .metric-label {
+
+            color: #555a6c;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .metric-value {
+
+            color: #c5c7d2;
+
+            font-size: 12px;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================================
+           TWO COLUMN LAYOUT
+        ========================================== */
+
+        .grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.35fr .65fr;
+
+            gap: 18px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .panel {
+
+            padding: 20px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.015)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            backdrop-filter: blur(18px);
+        }
+
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 17px;
+        }
+
+
+        .panel-header h3 {
+
+            font-size: 14px;
+        }
+
+
+        .panel-header span {
+
+            color: #606476;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================
+           ATTACK FLOW
+        ========================================== */
+
+        .flow {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 18px 5px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .flow-node {
+
+            text-align: center;
+
+            width: 105px;
+        }
+
+
+        .node-circle {
+
+            width: 48px;
+            height: 48px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                rgba(124,77,255,.08);
+
+            border:
+                1px solid rgba(124,77,255,.25);
+
+            color: #a98dff;
+
+            box-shadow:
+                0 0 20px rgba(124,77,255,.08);
+        }
+
+
+        .node-label {
+
+            color: #737789;
+
+            font-size: 9px;
+
+            margin-top: 8px;
+
+            line-height: 1.4;
+        }
+
+
+        .flow-line {
+
+            flex: 1;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #7c4dff,
+                    #00d9ff
+                );
+
+            opacity: .35;
+
+            position: relative;
+        }
+
+
+        .flow-line::after {
+
+            content: "›";
+
+            position: absolute;
+
+            right: -2px;
+
+            top: -9px;
+
+            color: #00d9ff;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================================
+           DESCRIPTION
+        ========================================== */
+
+        .description {
+
+            color: #9296a6;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(0,0,0,.12);
+
+            border:
+                1px solid rgba(255,255,255,.04);
+        }
+
+
+        /* =========================================
+           MITRE CARD
+        ========================================== */
+
+        .mitre-card {
+
+            text-align: center;
+
+            padding: 12px;
+        }
+
+
+        .mitre-logo {
+
+            width: 65px;
+            height: 65px;
+
+            margin: 5px auto 15px;
+
+            border-radius: 16px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(124,77,255,.18),
+                    rgba(0,217,255,.1)
+                );
+
+            border:
+                1px solid rgba(124,77,255,.25);
+
+            font-size: 25px;
+
+            color: #a98dff;
+
+            box-shadow:
+                0 0 30px rgba(124,77,255,.1);
+        }
+
+
+        .mitre-id {
+
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 6px;
+
+            color: #a98dff;
+
+            background:
+                rgba(124,77,255,.09);
+
+            border:
+                1px solid rgba(124,77,255,.2);
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+
+        .mitre-name {
+
+            color: #c5c7d1;
+
+            font-size: 12px;
+
+            margin-top: 9px;
+        }
+
+
+        .mitre-note {
+
+            color: #606476;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           TIMELINE
+        ========================================== */
+
+        .timeline {
+
+            position: relative;
+
+            padding-left: 22px;
+        }
+
+
+        .timeline::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+
+            width: 1px;
+
+            background:
+                linear-gradient(
+                    #7c4dff,
+                    rgba(124,77,255,.05)
+                );
+        }
+
+
+        .event {
+
+            position: relative;
+
+            padding: 0 0 18px 15px;
+        }
+
+
+        .event::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: -21px;
+            top: 4px;
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #8d6cff;
+
+            box-shadow:
+                0 0 12px rgba(141,108,255,.7);
+        }
+
+
+        .event-time {
+
+            color: #9d7cff;
+
+            font-size: 9px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .event-text {
+
+            color: #aaaebb;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+        }
+
+
+        .event-ip {
+
+            color: #626779;
+
+            font-size: 9px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =========================================
+           RESPONSE
+        ========================================== */
+
+        .recommendation {
+
+            display: flex;
+
+            gap: 13px;
+
+            padding: 15px;
+
+            border-radius: 11px;
+
+            background:
+                rgba(0,217,255,.035);
+
+            border:
+                1px solid rgba(0,217,255,.09);
+        }
+
+
+        .response-icon {
+
+            color: #00d9ff;
+
+            font-size: 17px;
+        }
+
+
+        .recommendation p {
+
+            color: #9296a6;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           BACK BUTTON
+        ========================================== */
+
+        .back {
+
+            display: inline-block;
+
+            margin-bottom: 17px;
+
+            padding: 8px 12px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            color: #777b8d;
+
+            background:
+                rgba(255,255,255,.025);
+
+            border:
+                1px solid rgba(255,255,255,.06);
+
+            font-size: 10px;
+
+            transition: .2s;
+        }
+
+
+        .back:hover {
+
+            color: white;
+
+            border-color:
+                rgba(124,77,255,.25);
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media(max-width:1000px) {
+
+            .grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+
+        @media(max-width:700px) {
+
+            .sidebar {
+
+                width: 65px;
+
+                padding: 20px 10px;
+            }
+
+            .brand h2,
+            .brand span,
+            .nav-link span,
+            .nav-title {
+
+                display: none;
+            }
+
+            .brand {
+
+                justify-content: center;
+            }
+
+            .nav-link {
+
+                justify-content: center;
+            }
+
+            .main {
+
+                margin-left: 65px;
+
+                padding: 20px;
+            }
+
+            .topbar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+            .metrics {
+
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+
+                flex-direction: column;
+            }
+
+            .flow {
+
+                overflow-x: auto;
+
+                min-width: 450px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     SIDEBAR
+========================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛡
+        </div>
+
+        <div>
+
+            <h2>SENTINEL</h2>
+
+            <span>SECURITY OPERATIONS</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        COMMAND CENTER
+    </div>
+
+
+    <a href="/" class="nav-link">
+
+        <div class="nav-icon">⌂</div>
+
+        <span>Dashboard</span>
+
+    </a>
+
+
+    <a href="/events" class="nav-link">
+
+        <div class="nav-icon">◉</div>
+
+        <span>Security Events</span>
+
+    </a>
+
+
+    <a href="/incidents"
+       class="nav-link active">
+
+        <div class="nav-icon">⚠</div>
+
+        <span>Incidents</span>
+
+    </a>
+
+
+    <a href="/threats" class="nav-link">
+
+        <div class="nav-icon">⌁</div>
+
+        <span>Threat Detection</span>
+
+    </a>
+
+
+    <div class="nav-title">
+        ANALYSIS
+    </div>
+
+
+    <a href="/logs" class="nav-link">
+
+        <div class="nav-icon">▤</div>
+
+        <span>Log Analysis</span>
+
+    </a>
+
+
+    <a href="/reports" class="nav-link">
+
+        <div class="nav-icon">▥</div>
+
+        <span>Reports</span>
+
+    </a>
+
+
+    <a href="/configuration" class="nav-link">
+
+        <div class="nav-icon">⚙</div>
+
+        <span>Configuration</span>
+
+    </a>
+
+
+</aside>
+
+
+<!-- =========================================
+     MAIN
+========================================== -->
+
+<main class="main">
+
+
+    <a href="/incidents" class="back">
+        ← BACK TO INCIDENTS
+    </a>
+
+
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <div class="topbar">
+
+
+        <div>
+
+            <div class="breadcrumb">
+                SENTINEL / INCIDENTS /
+                <span>INVESTIGATION</span>
+            </div>
+
+            <h1>Incident Investigation</h1>
+
+            <p>
+                Security event analysis and evidence correlation
+            </p>
+
+        </div>
+
+
+        <div class="investigation-status">
+
+            <div class="status-dot"></div>
+
+            INVESTIGATION ACTIVE
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =====================================
+         INCIDENT HERO
+    ====================================== -->
+
+    <section class="hero">
+
+
+        <div class="hero-content">
+
+
+            <div class="hero-title">
+
+
+                <div class="alert-icon">
+                    ⚠
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        {{ incident.type }}
+                    </h2>
+
+                    <div class="hero-subtitle">
+
+                        Detected authentication attack pattern
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            {% if incident.severity == "HIGH" %}
+
+            <div class="severity">
+                HIGH SEVERITY
+            </div>
+
+            {% else %}
+
+            <div
+                class="severity"
+                style="
+                    color:#ffc857;
+                    background:rgba(255,200,80,.08);
+                    border-color:rgba(255,200,80,.18);
+                "
+            >
+                MEDIUM SEVERITY
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- METRICS -->
+
+        <div class="metrics">
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Source IP
+                </div>
+
+                <div class="metric-value">
+                    {{ incident.ip }}
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Attempts
+                </div>
+
+                <div class="metric-value">
+                    {{ incident.count }}
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Target Account
+                </div>
+
+                <div class="metric-value">
+                    {{ incident.username }}
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Detection Time
+                </div>
+
+                <div class="metric-value">
+                    {{ incident.timestamp }}
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         ANALYSIS GRID
+    ====================================== -->
+
+    <section class="grid">
+
+
+        <!-- ATTACK ANALYSIS -->
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <h3>Attack Flow</h3>
+
+                <span>
+                    EVENT CORRELATION
+                </span>
+
+            </div>
+
+
+            <div class="flow">
+
+
+                <div class="flow-node">
+
+                    <div class="node-circle">
+                        ◉
+                    </div>
+
+                    <div class="node-label">
+                        Source<br>IP
+                    </div>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="flow-node">
+
+                    <div class="node-circle">
+                        ⇥
+                    </div>
+
+                    <div class="node-label">
+                        Authentication<br>Endpoint
+                    </div>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="flow-node">
+
+                    <div class="node-circle">
+                        ⚠
+                    </div>
+
+                    <div class="node-label">
+                        Failed<br>Attempts
+                    </div>
+
+                </div>
+
+
+                <div class="flow-line"></div>
+
+
+                <div class="flow-node">
+
+                    <div class="node-circle">
+                        ⛨
+                    </div>
+
+                    <div class="node-label">
+                        Threat<br>Detection
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="panel-header"
+                 style="margin-top:20px;">
+
+                <h3>Detection Analysis</h3>
+
+                <span>
+                    RULE MATCH
+                </span>
+
+            </div>
+
+
+            <div class="description">
+
+                {{ incident.description }}
+
+            </div>
+
+
+        </div>
+
+
+        <!-- MITRE -->
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <h3>MITRE ATT&CK</h3>
+
+                <span>
+                    TECHNIQUE
+                </span>
+
+            </div>
+
+
+            <div class="mitre-card">
+
+
+                <div class="mitre-logo">
+                    ⛨
+                </div>
+
+
+                <div class="mitre-id">
+
+                    {{ incident.mitre_id }}
+
+                </div>
+
+
+                <div class="mitre-name">
+
+                    {{ incident.mitre_technique }}
+
+                </div>
+
+
+                <div class="mitre-note">
+
+                    Attack behavior mapped to the
+                    MITRE ATT&CK framework by the
+                    detection engine.
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================
+         TIMELINE + RESPONSE
+    ====================================== -->
+
+    <section class="grid">
+
+
+        <!-- TIMELINE -->
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <h3>Attack Timeline</h3>
+
+                <span>
+                    RELATED EVENTS
+                </span>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                {% for event in related_events %}
+
+
+                <div class="event">
+
+
+                    <div class="event-time">
+
+                        {{ event.timestamp }}
+
+                    </div>
+
+
+                    <div class="event-text">
+
+                        {% if event.status == "failed" %}
+
+                        Failed login attempt
+                        for account
+                        <strong>
+                            {{ event.username }}
+                        </strong>
+
+                        {% else %}
+
+                        Successful login
+                        for account
+                        <strong>
+                            {{ event.username }}
+                        </strong>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="event-ip">
+
+                        Source:
+                        {{ event.ip }}
+
+                    </div>
+
+
+                </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- RESPONSE -->
+
+        <div class="panel">
+
+
+            <div class="panel-header">
+
+                <h3>Recommended Response</h3>
+
+                <span>
+                    ANALYST GUIDANCE
+                </span>
+
+            </div>
+
+
+            <div class="recommendation">
+
+
+                <div class="response-icon">
+                    ◈
+                </div>
+
+
+                <p>
+
+                    {{ incident.recommendation }}
+
+                </p>
+
+
+            </div>
+
+
+            <div
+                style="
+                    margin-top:18px;
+                    color:#555a6c;
+                    font-size:9px;
+                    line-height:1.6;
+                "
+            >
+
+                Response actions should be validated
+                against the organization's security
+                policies before execution.
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

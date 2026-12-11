@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL // SOC</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 20% 10%,
+                    rgba(111, 76, 255, 0.12),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(0, 229, 255, 0.08),
+                    transparent 30%
+                ),
+
+                #07080d;
+
+            color: #e8e9f0;
+
+            min-height: 100vh;
+        }
+
+
+        /* ================================
+           SIDEBAR
+        ================================= */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 25px 18px;
+
+            background: rgba(10, 11, 18, 0.88);
+
+            border-right:
+                1px solid rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(20px);
+
+            z-index: 100;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .brand-icon {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c4dff,
+                    #00d9ff
+                );
+
+            color: white;
+
+            font-size: 21px;
+
+            box-shadow:
+                0 0 25px rgba(124,77,255,0.35);
+        }
+
+
+        .brand h2 {
+
+            font-size: 18px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            font-size: 9px;
+
+            color: #777b91;
+
+            letter-spacing: 2px;
+
+            margin-top: 3px;
+        }
+
+
+        .nav-title {
+
+            color: #55596d;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin: 20px 10px 10px;
+        }
+
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            margin: 5px 0;
+
+            border-radius: 10px;
+
+            color: #9b9faf;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+
+        .nav-link:hover {
+
+            background:
+                rgba(124,77,255,0.12);
+
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+
+        .nav-link.active {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(124,77,255,0.22),
+                    rgba(124,77,255,0.04)
+                );
+
+            color: white;
+
+            border-left:
+                2px solid #8d6cff;
+        }
+
+
+        .nav-icon {
+
+            width: 20px;
+
+            text-align: center;
+        }
+
+
+        /* ================================
+           MAIN
+        ================================= */
+
+        .main {
+
+            margin-left: 245px;
+
+            padding: 28px 35px;
+
+            max-width: 1700px;
+        }
+
+
+        /* ================================
+           TOP BAR
+        ================================= */
+
+        .topbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 28px;
+        }
+
+
+        .page-title h1 {
+
+            font-size: 26px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .page-title p {
+
+            color: #6f7385;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+        }
+
+
+        .live-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(0, 255, 170, 0.05);
+
+            border:
+                1px solid rgba(0,255,170,0.15);
+
+            font-size: 11px;
+
+            color: #6fffc8;
+        }
+
+
+        .live-dot {
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #00ffa6;
+
+            box-shadow:
+                0 0 12px #00ffa6;
+
+            animation: pulse 1.5s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+                box-shadow: 0 0 5px #00ffa6;
+            }
+
+            50% {
+                box-shadow: 0 0 18px #00ffa6;
+            }
+
+            100% {
+                box-shadow: 0 0 5px #00ffa6;
+            }
+        }
+
+
+        /* ================================
+           STAT CARDS
+        ================================= */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .card {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.055),
+                    rgba(255,255,255,0.018)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.07);
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            backdrop-filter: blur(18px);
+
+            transition: 0.3s;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(124,77,255,0.7),
+                    transparent
+                );
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(124,77,255,0.3);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.25);
+        }
+
+
+        .card-label {
+
+            color: #777b8e;
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+
+        .card-value {
+
+            font-size: 30px;
+
+            font-weight: 600;
+
+            margin-top: 10px;
+        }
+
+
+        .card-sub {
+
+            font-size: 10px;
+
+            color: #666a7c;
+
+            margin-top: 6px;
+        }
+
+
+        .danger {
+            color: #ff5f6d;
+        }
+
+
+        .warning {
+            color: #ffc857;
+        }
+
+
+        .success {
+            color: #00e6a8;
+        }
+
+
+        .purple {
+            color: #9d7cff;
+        }
+
+
+        /* ================================
+           GRID
+        ================================= */
+
+        .content-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.5fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* ================================
+           SECTION HEADER
+        ================================= */
+
+        .section-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 18px;
+        }
+
+
+        .section-header h3 {
+
+            font-size: 14px;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .section-header span {
+
+            color: #64687a;
+
+            font-size: 10px;
+        }
+
+
+        /* ================================
+           THREAT GRAPH
+        ================================= */
+
+        .chart {
+
+            height: 230px;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 12px;
+
+            padding: 20px 5px 28px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+
+        .bar-wrapper {
+
+            flex: 1;
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            justify-content: center;
+
+            position: relative;
+
+            min-width: 20px;
+        }
+
+
+        .bar {
+
+            width: 45%;
+
+            max-height: 170px;
+
+            min-height: 5px;
+
+            border-radius:
+                7px 7px 2px 2px;
+
+            background:
+                linear-gradient(
+                    to top,
+                    #7048ff,
+                    #00d9ff
+                );
+
+            box-shadow:
+                0 0 18px rgba(92,90,255,0.25);
+
+            transition: 0.4s;
+
+            animation:
+                grow 0.8s ease;
+
+            flex-shrink: 0;
+        }
+
+
+        .bar:hover {
+
+            filter: brightness(1.4);
+
+            box-shadow:
+                0 0 25px rgba(0,217,255,0.4);
+        }
+
+
+        @keyframes grow {
+
+            from {
+                height: 0;
+            }
+        }
+
+
+        .bar-label {
+
+            position: absolute;
+
+            bottom: -23px;
+
+            font-size: 9px;
+
+            color: #55596b;
+
+            white-space: nowrap;
+        }
+
+
+        /* ================================
+           SECURITY SCORE
+        ================================= */
+
+        .score-card {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 290px;
+        }
+
+
+        .score-circle {
+
+            width: 190px;
+            height: 190px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #0c0e15 58%,
+                    transparent 59%
+                );
+
+            box-shadow:
+                0 0 50px rgba(124,77,255,0.12);
+
+            border:
+                8px solid rgba(124,77,255,0.12);
+        }
+
+
+        .score-circle::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: -8px;
+
+            border-radius: 50%;
+
+            border:
+                8px solid transparent;
+
+            border-top-color: #8d6cff;
+
+            border-right-color: #00d9ff;
+
+            transform:
+                rotate(calc(var(--score) * 3.6deg));
+        }
+
+
+        .score-inner {
+
+            text-align: center;
+        }
+
+
+        .score-number {
+
+            font-size: 42px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #9d7cff,
+                    #00d9ff
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .score-text {
+
+            color: #6c7080;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* ================================
+           INCIDENTS
+        ================================= */
+
+        .incidents {
+
+            margin-top: 5px;
+        }
+
+
+        .incident {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 15px;
+
+            margin-bottom: 9px;
+
+            border-radius: 11px;
+
+            background:
+                rgba(255,255,255,0.025);
+
+            border:
+                1px solid rgba(255,255,255,0.05);
+
+            transition: 0.25s;
+        }
+
+
+        .incident:hover {
+
+            background:
+                rgba(124,77,255,0.07);
+
+            transform: translateX(3px);
+        }
+
+
+        .incident-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .incident-icon {
+
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                rgba(255,80,100,0.08);
+
+            color: #ff6573;
+        }
+
+
+        .incident-name {
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        .incident-ip {
+
+            font-size: 10px;
+
+            color: #626678;
+
+            margin-top: 3px;
+        }
+
+
+        .badge {
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+        }
+
+
+        .badge-high {
+
+            color: #ff6b78;
+
+            background:
+                rgba(255,80,100,0.09);
+
+            border:
+                1px solid rgba(255,80,100,0.18);
+        }
+
+
+        .badge-medium {
+
+            color: #ffc857;
+
+            background:
+                rgba(255,200,80,0.08);
+
+            border:
+                1px solid rgba(255,200,80,0.15);
+        }
+
+
+        .investigate {
+
+            color: #9d7cff;
+
+            text-decoration: none;
+
+            font-size: 10px;
+
+            margin-left: 12px;
+        }
+
+
+        .investigate:hover {
+            color: #00d9ff;
+        }
+
+
+        /* ================================
+           FOOTER STATUS
+        ================================= */
+
+        .system-bar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 12px 16px;
+
+            border-radius: 10px;
+
+            background:
+                rgba(255,255,255,0.025);
+
+            border:
+                1px solid rgba(255,255,255,0.05);
+
+            color: #55596a;
+
+            font-size: 10px;
+        }
+
+
+        .system-items {
+
+            display: flex;
+
+            gap: 20px;
+        }
+
+
+        .system-item {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+        }
+
+
+        .tiny-dot {
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: #00e6a8;
+        }
+
+
+        /* ================================
+           RESPONSIVE
+        ================================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .content-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .sidebar {
+
+                width: 65px;
+
+                padding: 20px 10px;
+            }
+
+
+            .brand h2,
+            .brand span,
+            .nav-link span,
+            .nav-title {
+
+                display: none;
+            }
+
+
+            .brand {
+
+                justify-content: center;
+            }
+
+
+            .nav-link {
+
+                justify-content: center;
+            }
+
+
+            .main {
+
+                margin-left: 65px;
+
+                padding: 20px;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .topbar {
+
+                align-items: flex-start;
+
+                gap: 10px;
+
+                flex-direction: column;
+            }
+
+
+            .system-bar {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 10px;
+            }
+
+
+            .system-items {
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛡
+        </div>
+
+        <div>
+
+            <h2>SENTINEL</h2>
+
+            <span>SECURITY OPERATIONS</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        COMMAND CENTER
+    </div>
+
+
+    <a href="/" class="nav-link active">
+
+        <div class="nav-icon">
+            ⌂
+        </div>
+
+        <span>
+            Dashboard
+        </span>
+
+    </a>
+
+
+    <a href="/events" class="nav-link">
+
+        <div class="nav-icon">
+            ◉
+        </div>
+
+        <span>
+            Security Events
+        </span>
+
+    </a>
+
+
+    <a href="/incidents" class="nav-link">
+
+        <div class="nav-icon">
+            ⚠
+        </div>
+
+        <span>
+            Incidents
+        </span>
+
+    </a>
+
+
+    <a href="/threats" class="nav-link">
+
+        <div class="nav-icon">
+            ⌁
+        </div>
+
+        <span>
+            Threat Detection
+        </span>
+
+    </a>
+
+
+    <div class="nav-title">
+        ANALYSIS
+    </div>
+
+
+    <a href="/logs" class="nav-link">
+
+        <div class="nav-icon">
+            ▤
+        </div>
+
+        <span>
+            Log Analysis
+        </span>
+
+    </a>
+
+
+    <a href="/reports" class="nav-link">
+
+        <div class="nav-icon">
+            ▥
+        </div>
+
+        <span>
+            Reports
+        </span>
+
+    </a>
+
+
+    <a href="/configuration" class="nav-link">
+
+        <div class="nav-icon">
+            ⚙
+        </div>
+
+        <span>
+            Configuration
+        </span>
+
+    </a>
+
+
+</aside>
+
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div class="page-title">
+
+            <h1>
+                Security Command Center
+            </h1>
+
+            <p>
+                Real-time authentication monitoring & threat detection
+            </p>
+
+        </div>
+
+
+        <div class="live-status">
+
+            <div class="live-dot"></div>
+
+            SYSTEM LIVE
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+    <section class="stats">
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Events Processed
+            </div>
+
+            <div class="card-value purple">
+                {{ total_events }}
+            </div>
+
+            <div class="card-sub">
+                Authentication events analyzed
+            </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-label">
+                Active Incidents
+            </div>
+
+            <div class="card-value danger">
+                {{ security_alerts }}
+            </div>
+
+            <div class="card-sub">
+                Detected security patterns
+            </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-label">
+                High Severity
+            </div>
+
+            <div class="card-value danger">
+                {{ high_severity }}
+            </div>
+
+            <div class="card-sub">
+                Requires investigation
+            </div>
+
+        </div>
+
+
+
+        <div class="card">
+
+            <div class="card-label">
+                System Status
+            </div>
+
+            <div
+                class="card-value success"
+                style="font-size:20px;"
+            >
+
+                {{ security_status }}
+
+            </div>
+
+            <div class="card-sub">
+                Detection engine operational
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         GRAPH + SCORE
+    ================================================== -->
+
+    <section class="content-grid">
+
+
+        <!-- THREAT ACTIVITY -->
+
+        <div class="card">
+
+            <div class="section-header">
+
+                <h3>
+                    Threat Activity
+                </h3>
+
+                <span>
+                    FAILED AUTHENTICATIONS / HOUR
+                </span>
+
+            </div>
+
+
+            <div class="chart">
+
+    {% if threat_activity %}
+
+        {% for item in threat_activity %}
+
+        <div class="bar-wrapper">
+
+            <div
+                class="bar"
+                data-height="{{ item.count * 10 + 8 }}"
+                title="{{ item.count }} failed attempts">
+            </div>
+
+            <div class="bar-label">
+
+                {{ item.hour }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div
+            style="
+                width:100%;
+                height:100%;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                color:#55596b;
+                font-size:10px;
+            "
+        >
+            No failed authentication activity detected
+        </div>
+
+    {% endif %}
+
+</div>
+
+        </div>
+
+
+
+        <!-- SECURITY SCORE -->
+
+        <div class="card score-card">
+
+            <div>
+
+                <div class="section-header">
+
+                    <h3>
+                        Security Health
+                    </h3>
+
+                    <span>
+                        CUSTOM RISK INDICATOR
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="score-circle"
+                    style="--score: {{ security_score }};"
+                >
+
+                    <div class="score-inner">
+
+                        <div class="score-number">
+
+                            {{ security_score }}
+
+                        </div>
+
+                        <div class="score-text">
+
+                            SECURITY SCORE
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         INCIDENTS
+    ================================================== -->
+
+    <div class="card">
+
+        <div class="section-header">
+
+            <h3>
+                Recent Security Incidents
+            </h3>
+
+            <span>
+                {{ security_alerts }} DETECTED
+            </span>
+
+        </div>
+
+
+        <div class="incidents">
+
+
+            {% if incidents %}
+
+                {% for incident in incidents %}
+
+                <div class="incident">
+
+
+                    <div class="incident-left">
+
+
+                        <div class="incident-icon">
+
+                            ⚠
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="incident-name">
+
+                                {{ incident.type }}
+
+                            </div>
+
+
+                            <div class="incident-ip">
+
+                                {{ incident.ip }}
+
+                                •
+
+                                {{ incident.mitre_id }}
+
+                                •
+
+                                {{ incident.mitre_technique }}
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div>
+
+
+                        {% if incident.severity == "HIGH" %}
+
+                        <span class="badge badge-high">
+
+                            HIGH
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-medium">
+
+                            MEDIUM
+
+                        </span>
+
+                        {% endif %}
+
+
+                        <a
+                            href="/incident/{{ loop.index0 }}"
+                            class="investigate"
+                        >
+
+                            INVESTIGATE →
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div
+                    style="
+                        padding:30px;
+                        text-align:center;
+                        color:#55596b;
+                        font-size:11px;
+                    "
+                >
+                    No active security incidents
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         SYSTEM STATUS
+    ================================================== -->
+
+    <div class="system-bar">
+
+        <div class="system-items">
+
+
+            <div class="system-item">
+
+                <div class="tiny-dot"></div>
+
+                Log Parser
+
+            </div>
+
+
+            <div class="system-item">
+
+                <div class="tiny-dot"></div>
+
+                Threat Engine
+
+            </div>
+
+
+            <div class="system-item">
+
+                <div class="tiny-dot"></div>
+
+                MITRE Mapping
+
+            </div>
+
+
+            <div class="system-item">
+
+                <div class="tiny-dot"></div>
+
+                Flask API
+
+            </div>
+
+
+        </div>
+
+
+        <div>
+
+            AUTO REFRESH: 5 SEC
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     LIVE UPDATE
+====================================================== -->
+
+<script>
+
+
+    async function refreshSecurityData() {
+
+        try {
+
+            const response =
+                await fetch("/api/alerts");
+
+
+            const data =
+                await response.json();
+
+
+            console.log(
+                "SOC data refreshed:",
+                data
+            );
+
+        }
+
+
+        catch(error) {
+
+            console.error(
+                "Live update failed:",
+                error
+            );
+
+        }
+
+    }
+
+
+    setInterval(
+        refreshSecurityData,
+        5000
+    );
+
+
+</script>
+
+<script>
+    document.querySelectorAll('.bar[data-height]').forEach(function (bar) {
+        bar.style.height = Math.min(Number(bar.dataset.height), 170) + 'px';
+    });
+</script>
+
+
+</body>
+
+</html>

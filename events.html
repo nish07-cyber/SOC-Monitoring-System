@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL // Security Events</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 10%,
+                    rgba(124,77,255,0.13),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(0,217,255,0.07),
+                    transparent 30%
+                ),
+                #07080d;
+
+            color: #e8e9f0;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+
+            position: fixed;
+
+            left: 0;
+            top: 0;
+
+            width: 245px;
+            height: 100vh;
+
+            padding: 25px 18px;
+
+            background: rgba(10,11,18,0.92);
+
+            border-right:
+                1px solid rgba(255,255,255,0.07);
+
+            backdrop-filter: blur(20px);
+
+            z-index: 10;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .brand-icon {
+
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c4dff,
+                    #00d9ff
+                );
+
+            box-shadow:
+                0 0 25px rgba(124,77,255,0.35);
+        }
+
+
+        .brand h2 {
+
+            font-size: 18px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            font-size: 9px;
+
+            color: #777b91;
+
+            letter-spacing: 2px;
+
+            margin-top: 3px;
+        }
+
+
+        .nav-title {
+
+            color: #55596d;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin: 20px 10px 10px;
+        }
+
+
+        .nav-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            margin: 5px 0;
+
+            border-radius: 10px;
+
+            color: #9b9faf;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.25s;
+        }
+
+
+        .nav-link:hover {
+
+            background:
+                rgba(124,77,255,0.12);
+
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+
+        .nav-link.active {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(124,77,255,0.22),
+                    rgba(124,77,255,0.04)
+                );
+
+            color: white;
+
+            border-left:
+                2px solid #8d6cff;
+        }
+
+
+        .nav-icon {
+
+            width: 20px;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .main {
+
+            margin-left: 245px;
+
+            padding: 30px 35px;
+
+            max-width: 1700px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .header h1 {
+
+            font-size: 27px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .header p {
+
+            color: #6f7385;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+        }
+
+
+        .live {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            color: #6fffc8;
+
+            background:
+                rgba(0,255,170,0.05);
+
+            border:
+                1px solid rgba(0,255,170,0.15);
+
+            font-size: 10px;
+        }
+
+
+        .live-dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #00ffa6;
+
+            box-shadow:
+                0 0 12px #00ffa6;
+
+            animation: pulse 1.5s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+                opacity: .35;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: .35;
+            }
+        }
+
+
+        /* =========================
+           STATISTICS
+        ========================== */
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap: 14px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .stat {
+
+            padding: 17px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.015)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+        }
+
+
+        .stat-label {
+
+            color: #707487;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+
+        .stat-value {
+
+            font-size: 26px;
+
+            font-weight: 600;
+
+            margin-top: 7px;
+        }
+
+
+        .purple {
+            color: #9d7cff;
+        }
+
+
+        .red {
+            color: #ff6573;
+        }
+
+
+        .green {
+            color: #00e6a8;
+        }
+
+
+        .yellow {
+            color: #ffc857;
+        }
+
+
+        /* =========================
+           EVENT PANEL
+        ========================== */
+
+        .panel {
+
+            padding: 20px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.045),
+                    rgba(255,255,255,.015)
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            backdrop-filter: blur(18px);
+
+            overflow: hidden;
+        }
+
+
+        .panel-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 17px;
+        }
+
+
+        .panel-header h2 {
+
+            font-size: 15px;
+        }
+
+
+        .panel-header span {
+
+            color: #606476;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================
+           TABLE
+        ========================== */
+
+        .table-wrapper {
+
+            overflow-x: auto;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 760px;
+        }
+
+
+        thead {
+
+            background:
+                rgba(255,255,255,.025);
+        }
+
+
+        th {
+
+            padding: 13px 14px;
+
+            text-align: left;
+
+            color: #5f6374;
+
+            font-size: 9px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            font-weight: 500;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.06);
+        }
+
+
+        td {
+
+            padding: 14px;
+
+            color: #aeb1bd;
+
+            font-size: 11px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,.04);
+        }
+
+
+        tbody tr {
+
+            transition: .2s;
+        }
+
+
+        tbody tr:hover {
+
+            background:
+                rgba(124,77,255,.045);
+        }
+
+
+        /* =========================
+           EVENT ID
+        ========================== */
+
+        .event-id {
+
+            color: #555a6b;
+
+            font-family: monospace;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+
+        .status-failed {
+
+            color: #ff6976;
+
+            background:
+                rgba(255,80,100,.08);
+
+            border:
+                1px solid rgba(255,80,100,.14);
+        }
+
+
+        .status-success {
+
+            color: #00e6a8;
+
+            background:
+                rgba(0,230,168,.07);
+
+            border:
+                1px solid rgba(0,230,168,.13);
+        }
+
+
+        .status-dot {
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+        }
+
+
+        .failed-dot {
+
+            background: #ff6573;
+
+            box-shadow:
+                0 0 7px #ff6573;
+        }
+
+
+        .success-dot {
+
+            background: #00e6a8;
+
+            box-shadow:
+                0 0 7px #00e6a8;
+        }
+
+
+        /* =========================
+           EVENT TYPE
+        ========================== */
+
+        .event-type {
+
+            color: #c2c4ce;
+
+            font-weight: 500;
+        }
+
+
+        /* =========================
+           IP
+        ========================== */
+
+        .ip {
+
+            color: #8f92a1;
+
+            font-family: monospace;
+
+            font-size: 10px;
+
+            padding: 5px 7px;
+
+            border-radius: 5px;
+
+            background:
+                rgba(0,0,0,.15);
+        }
+
+
+        /* =========================
+           USER
+        ========================== */
+
+        .username {
+
+            color: #b5b8c5;
+        }
+
+
+        /* =========================
+           TIME
+        ========================== */
+
+        .timestamp {
+
+            color: #707486;
+
+            font-family: monospace;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        .footer {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-top: 14px;
+
+            color: #55596a;
+
+            font-size: 9px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media(max-width:1000px) {
+
+            .stats {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+
+        @media(max-width:700px) {
+
+            .sidebar {
+
+                width: 65px;
+
+                padding: 20px 10px;
+            }
+
+
+            .brand h2,
+            .brand span,
+            .nav-link span,
+            .nav-title {
+
+                display: none;
+            }
+
+
+            .brand {
+
+                justify-content: center;
+            }
+
+
+            .nav-link {
+
+                justify-content: center;
+            }
+
+
+            .main {
+
+                margin-left: 65px;
+
+                padding: 20px;
+            }
+
+
+            .stats {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SIDEBAR
+========================== -->
+
+<aside class="sidebar">
+
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🛡
+        </div>
+
+        <div>
+
+            <h2>SENTINEL</h2>
+
+            <span>SECURITY OPERATIONS</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-title">
+        COMMAND CENTER
+    </div>
+
+
+    <a href="/" class="nav-link">
+
+        <div class="nav-icon">⌂</div>
+
+        <span>Dashboard</span>
+
+    </a>
+
+
+    <a href="/events"
+       class="nav-link active">
+
+        <div class="nav-icon">◉</div>
+
+        <span>Security Events</span>
+
+    </a>
+
+
+    <a href="/incidents" class="nav-link">
+
+        <div class="nav-icon">⚠</div>
+
+        <span>Incidents</span>
+
+    </a>
+
+
+    <a href="/threats" class="nav-link">
+
+        <div class="nav-icon">⌁</div>
+
+        <span>Threat Detection</span>
+
+    </a>
+
+
+    <div class="nav-title">
+        ANALYSIS
+    </div>
+
+
+    <a href="/logs" class="nav-link">
+
+        <div class="nav-icon">▤</div>
+
+        <span>Log Analysis</span>
+
+    </a>
+
+
+    <a href="/reports" class="nav-link">
+
+        <div class="nav-icon">▥</div>
+
+        <span>Reports</span>
+
+    </a>
+
+
+    <a href="/configuration" class="nav-link">
+
+        <div class="nav-icon">⚙</div>
+
+        <span>Configuration</span>
+
+    </a>
+
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================== -->
+
+<main class="main">
+
+
+    <div class="header">
+
+
+        <div>
+
+            <h1>Security Events</h1>
+
+            <p>
+                Authentication telemetry collected by the SOC
+            </p>
+
+        </div>
+
+
+        <div class="live">
+
+            <div class="live-dot"></div>
+
+            EVENT STREAM ACTIVE
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Total Events
+            </div>
+
+            <div class="stat-value purple">
+                {{ events|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Failed Logins
+            </div>
+
+            <div class="stat-value red">
+
+                {{ events
+                   |selectattr("status","equalto","failed")
+                   |list
+                   |length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Successful Logins
+            </div>
+
+            <div class="stat-value green">
+
+                {{ events
+                   |selectattr("status","equalto","success")
+                   |list
+                   |length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-label">
+                Event Source
+            </div>
+
+            <div class="stat-value yellow"
+                 style="font-size:19px;">
+
+                AUTH.LOG
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         EVENT TABLE
+    ========================== -->
+
+    <section class="panel">
+
+
+        <div class="panel-header">
+
+            <h2>Authentication Event Stream</h2>
+
+            <span>
+                RAW TELEMETRY
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Timestamp
+                        </th>
+
+                        <th>
+                            Event
+                        </th>
+
+                        <th>
+                            Username
+                        </th>
+
+                        <th>
+                            Source IP
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for event in events %}
+
+
+                    <tr>
+
+
+                        <td>
+
+                            <span class="event-id">
+
+                                #{{ loop.index }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="timestamp">
+
+                                {{ event.timestamp }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="event-type">
+
+                                {{ event.event }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="username">
+
+                                {{ event.username }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="ip">
+
+                                {{ event.ip }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if event.status == "failed" %}
+
+
+                            <span
+                                class="status status-failed"
+                            >
+
+                                <span
+                                    class="status-dot failed-dot"
+                                ></span>
+
+                                FAILED
+
+                            </span>
+
+
+                            {% else %}
+
+
+                            <span
+                                class="status status-success"
+                            >
+
+                                <span
+                                    class="status-dot success-dot"
+                                ></span>
+
+                                SUCCESS
+
+                            </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        <div class="footer">
+
+            <span>
+                Showing {{ events|length }} parsed events
+            </span>
+
+            <span>
+                SENTINEL EVENT PROCESSOR
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>
